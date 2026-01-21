@@ -1,0 +1,77 @@
+<!-- The following HTML code represents an Admin page with a dashboard containing various statistics and functionalities. -->
+
+
+<html>
+  <head>
+    <title>Admin</title>
+    <link rel="stylesheet" type="text/css" href="./style/adminPage.css">
+
+  </head>
+  <%= erb :"common/header" %>
+
+  <body>
+  <!-- adds some information about the number of users that are suspended/and requests made for email and password -->
+    <h1>Admin Panel</h1>
+    
+    <p>Number of Users Suspended: <%= @usersSuspended.nil? ? 0 : @usersSuspended.count %></p>
+    <p>Number Of Requested Email Changes: <%= @coursesEmail.nil? ? 0 : @coursesEmail.count %></p>
+    <p>Number Of Requested Password Changes: <%= @coursesPassword.nil? ? 0 : @coursesPassword.count %></p>
+    <!-- this creates the buttons for the different functionalities that the admin can do. links to different pages -->
+    <div class="button-container">
+      <a class="button" href="./update_details_form">Update Password</a>
+      <a class="button" href="./updateEmailForm">Update User Email</a>
+      <a class="button" href="./SuspendedPage">Suspend User</a>
+      <a class="button" href="./UnsuspendPage">Unsuspend User</a>
+    </div>
+<!-- creates a table for the role requests -->
+    <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Role Requests</h2>
+    <% if DB[:Users].count != 0 %>
+      <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%;">
+          <thead>
+              <tr style="background-color: #555555; color: white;">
+                  <th style="border: 1px solid #ddd; padding: 10px;">UserID</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Email</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Role</th>
+              </tr>
+          </thead>
+          <tbody>
+              <% DB[:Users].each do |user| %>
+                <% if !user[:requestedRole].nil? %>
+                  <tr style="background-color: #grey;">
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:UserID] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Email] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:requestedRole] %></td>
+                  </tr>
+                <% end %>
+              <% end %> 
+          </tbody>
+      </table>
+    <% else %>
+      <p style="font-family: Arial, sans-serif;">Database table is empty! Table will only show courses when courses are added!</p>
+    <% end %>
+
+    <form method="post" action="/process-add-role"> 
+        <div id="course-header">
+          <p class="title">Add Role</p>
+        </div>
+      
+        <div class="entry-grouping">
+          <div class="thin entry-box">
+            <input type="text" name="id" placeholder="UserID">
+          </div>
+
+          <div class="thin entry-box">
+            <input type="text" name="role" placeholder="ROLE">
+          </div>
+      
+        </div>
+
+        <div class="submit-container">
+        <p class=<%=@response_class%>><%=@response_text%></p>
+          <button>Submit</button>
+        </div>
+      </form>
+  </body>
+  <%= erb :"common/footer" %>
+
+</html>

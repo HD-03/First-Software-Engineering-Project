@@ -1,0 +1,288 @@
+/* Element Descriptors */
+
+body {
+    background-color: #3B6064;
+}
+
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+/* Class Descriptors */
+
+.success-bg {
+    background-color: #008c3a;
+}
+
+.success-fg {
+    color: #008c3a;
+}
+
+.waiting-bg {
+    background-color: #ffc114;
+}
+
+.waiting-fg {
+    color: #ffc114;
+}
+
+.failed-bg {
+    background-color: red;
+}
+
+.failed-fg {
+    color: red;
+}
+
+.hyperlink {
+    color: #00a0d7;
+    text-decoration: none;
+}
+
+.title {
+    font-size: 30;
+    font-weight: bold;
+}
+
+.amplify {
+    font-size: 40px;
+    font-weight: normal;
+}
+
+.inverse-italics {
+    transform: skew(7deg);
+}
+
+.inverse-italics>.indicator {
+    transform: skew(-7deg);  /* Prevents the indicators from being affected by inverse-italics */
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.thin {
+    height: 25px;
+}
+
+.thick {
+    margin: 3px;
+}
+
+.inactive {
+    display: none;
+}
+
+/* It severely pains me to write the same thing thrice, only changing the background colour, but
+    because of the way variable-based classes work, I unfortunately have no choice. */
+
+.indicator-red {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px; /* A semi-hacky way to vertically align text */
+    margin: 5px;
+    color: white;
+    background-color: red;
+    border-style: solid;
+    border-radius: 50%;
+    text-align: center;
+    font-family: cursive;
+    font-weight: normal;
+}
+
+.indicator-green {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px; /* A semi-hacky way to vertically align text */
+    margin: 5px;
+    color: white;
+    background-color: #008c3a;
+    border-style: solid;
+    border-radius: 50%;
+    text-align: center;
+    font-family: cursive;
+    font-weight: normal;
+}
+
+.indicator-grey {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px; /* A semi-hacky way to vertically align text */
+    margin: 5px;
+    color: white;
+    background-color: grey;
+    border-style: solid;
+    border-radius: 50%;
+    text-align: center;
+    font-family: cursive;
+    font-weight: normal;
+}
+
+.medium-logo {
+    margin: 15px;
+}
+
+.large-img-box {
+    width: 285px;
+    height: 100%;
+    display: flex;              /* Allows item to be vertically centered */
+    justify-content: center;    /* Horizontally centers items */
+    align-items: center;        /* Vertically centres items */
+}
+
+.login-box {
+    width: 600px;
+    height: 350px;
+    margin: 15% auto 0;  /* Centers horizontally and increases top margin with page size */
+    display: flex;
+    background-color: white;
+    border: 5px solid;
+}
+
+.login-box>aside {
+    border-style: solid;
+    border-right-width: 3px;
+}
+
+.login-box p {
+    font-family: cursive;
+}
+
+.login-box ul {
+    display: inline-flex;
+    flex-direction: row;
+    margin-bottom: 15px;
+}
+
+.login-box ul>li {
+    margin: 10px;
+}
+
+.login-box input[type="checkbox"] {
+    display: none;
+}
+
+.login-box input[type="checkbox"] + label {
+    padding: 0 9px;
+    margin: 0;
+    font-family: cursive;
+    font-size: 25px;
+    font-weight: bold;
+    border: 3px solid black;
+}
+
+.login-box input[type="checkbox"]:checked + label {
+    background-color: black;
+    color: white;
+}
+
+.login-box button {
+    float: right;
+    margin-left: auto;
+    background-color: #87bba2;
+    border: 3px solid black;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background-color: #87aaa2;
+    cursor: pointer;
+}
+
+.login-box button:active {
+    border-color: grey;
+}
+
+.details-form {
+    width: 0;  /* Through some weird voodoo magic, this makes flex-grow work properly again */
+    flex-grow: 1;
+    text-align: center;
+}
+
+.details-form>.hyperlink {
+    float: left;
+    margin: 30px;
+}
+
+.thick {
+    margin: 3px;
+}
+
+.entry-box {
+    display: flex;
+    margin: 10px 30px;
+    border: 2px solid;
+}
+
+.entry-box>input {
+    border-style: none;
+}
+
+.entry-box.with-image>img {
+    max-width: 25px;
+    max-height: 30px;
+}
+
+.entry-box.with-image>input {
+    border-left-style: solid;
+    border-color: black;
+    border-width: 3px;
+    width: 100%;
+}
+
+.entry-box>input:focus {
+    outline: none;
+}
+
+.entry-grouping {
+    margin-bottom: 20px;
+}
+
+.submit-container {
+    display: flex;
+    margin: 0 30px;
+    align-items: center;
+}
+
+.response-text {
+    margin-bottom: 15px;
+}
+
+/* ID Descriptors */
+
+#register-steps {
+    width: 160px;
+}
+
+#register-steps>p {
+    margin: 70px 10px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#register-header {
+    display: flex;
+    margin: 15px 15px 10px 5px;
+}
+
+#register-header>.small-logo {
+    margin-left: auto;
+}
+
+#name-box {
+    display: flex;
+    margin: 0 30px;
+}
+
+#name-box>* {
+    margin: 0;
+}
+
+#name-box>:first-child {
+    margin-right: 23px;
+}

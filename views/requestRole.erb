@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Request to Change Role</title>
+        <link rel="stylesheet" type="text/css" href="./style/moderatorPage.css">
+    </head>
+    <body>
+        
+      <form class="details-form" method="post" action="/process-request-new-role"> 
+        <div id="course-header">
+          <p class="title"><span class="amplify">R</span>equest to Change Role</p>
+          <img class="small-logo" src="./images/logoPlaceholderSmall.PNG" alt="Placeholder Logo">
+        </div>
+      
+        <div class="entry-grouping">
+          <div class="thin entry-box">
+            <input type="text" name="email" placeholder="EMAIL">
+          </div>
+
+          <div class="thin entry-box">
+            <input type="text" name="role" placeholder="ROLE">
+          </div>
+      
+        </div>
+
+        <div class="submit-container">
+        <p class=<%=@response_class%>><%=@response_text%></p>
+          <button>Request Role</button>
+        </div>
+      </form>
+
+    <%= erb :"common/footer" %>
+
+  </body>
+</html>

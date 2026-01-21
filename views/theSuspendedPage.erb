@@ -1,0 +1,122 @@
+<!--This is the page where a user who is suspended gets taken  to and from which they can request to be unsuspended -->
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="./style/moderatorPage.css">
+    </head>
+    	<style>
+        .entry-box {
+        width: 100%;
+        margin-bottom: 20px;
+        }
+
+        input[type="email"] {
+        border: none;
+        border-bottom: 1px solid #ccc;
+        font-size: 16px;
+        padding: 5px;
+        width: 100%;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .unsuspend-form {
+            /* adjust as needed */
+            width: 50%;
+            max-width: 400px;
+        }
+        footer {
+			background-color: #f5f5f5;
+			padding: 10px;
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			text-align: center;
+			font-size: 14px;
+			color: #333;
+			box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+		}
+		.unsuspend-form {
+		  display: flex;
+		  flex-direction: column;
+		  align-items: center;
+		}
+
+		.entry-box {
+		  width: 100%;
+		  margin-bottom: 20px;
+		}
+
+		input[type="email"] {
+		  border: none;
+		  border-bottom: 1px solid #ccc;
+		  font-size: 16px;
+		  padding: 5px;
+		  width: 100%;
+		}
+
+		.submit-container {
+		  display: flex;
+		  justify-content: center;
+		  align-items: center;
+		  flex-direction: column;
+		}
+
+		button {
+		  background-color: #55828B;
+		  color: white;
+		  padding: 14px 20px;
+		  border: none;
+		  border-radius: 4px;
+		  cursor: pointer;
+		  font-size: 16px;
+		}
+
+		p {
+		  margin-top: 20px;
+		  font-size: 16px;
+		}
+
+		.success {
+		  color: green;
+		}
+
+		.error {
+		  color: red;
+		}
+	</style>
+    <body>
+        <h1>You Have Been Suspended</h1>
+
+
+        <% if flash[:error] %>
+            <p class="error"><%= flash[:error] %></p>
+        <% end %>
+
+        <% if flash[:success] %>
+            <p class="success"><%= flash[:success] %></p>
+        <% end %>
+        <div class="container">
+            <form method="post" action="/process-request-unsuspend" class="unsuspend-form"> 
+                <div class="thin entry-box">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="submit-container">
+                    <button type="submit">Request Unsuspend</button>
+                    <% if @response_class && @response_text %>
+                        <p class="<%=@response_class%>"><%=@response_text%></p>
+                    <% end %>
+                </div>
+            </form>
+        </div>
+    </body>
+	<footer>
+		<%= erb :"common/footer" %>
+	</footer>
+
+</html>

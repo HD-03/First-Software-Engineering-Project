@@ -1,0 +1,103 @@
+<html>
+<head>
+	<title>Courses Page</title>
+    <link rel="stylesheet" type="text/css" href="./style/CoursesPageCss.css">
+	
+</head>
+<body>
+  <%= erb :"common/header" %>
+
+    <h1 class = "title">Courses Page</h1>
+
+  	<h2 class = "subHeading">My Courses</h2>
+		<div class="container">
+    	<% if DB[:Enrollment].count != 0 %>
+				<% DB[:Enrollment].each do |enrollment| %>
+					<% if enrollment[:UserID] == @current_id %>
+						<% DB[:Courses].each do |course| %>
+							<% if course[:CourseID] == enrollment[:CourseID] %>
+								<div class="course">
+									<h2> <%= course[:Name] %> <br> Rating: <%= course[:averageRating] %> </h2>
+									<h2> <%= course[:Subject] %>
+									<p> <%= course[:Description] %> <br>
+        						<a href="<%= course[:Link] %>" onclick="updateCoursesClicked('<%= course[:Link] %>')" target= "_blank">Click here to visit this course</a>
+									</p>
+									<% if course[:Provider] != nil %>
+										<img src="./images/checkmark.png", alt="Checkmark"><span class=verifiedText> Trusted Course Provider</span>
+									<% end %>
+								</div>
+							<% end %>
+						<% end %>
+					<% end %>
+				<% end %>
+			<% end %>
+		</div>
+    <h2 class = "subHeading">All Courses</h2>
+		<div class="container">
+    	<% if DB[:Courses].count != 0 %>
+				<% DB[:Courses].each do |course| %>
+					<% if course[:Private] == @current_email or course[:Private] == "no" %>
+						<div class="course">
+							<h2> <%= course[:Name] %> <br> Rating: <%= course[:averageRating] %></h2>
+							<h2> <%= course[:Subject] %>
+							<p> <%= course[:Description] %> <br>
+        				<a href="<%= course[:Link] %>" onclick="updateCoursesClicked('<%= course[:Link] %>')" target= "_blank">Click here to visit this course</a>
+							</p>
+							<form method="post" action="/user-adds-course">
+								<button name="courseID" value=<%=course[:CourseID]%>> Add to My Courses </button>
+							</form>
+							<% if course[:Provider] != nil %>
+								<img src="./images/checkmark.png", alt="Checkmark"><span class=verifiedText> Trusted Course Provider</span>
+							<% end %>
+						</div>
+					<% end %>
+				<% end %>
+			<% end %>
+		</div>
+		<script>
+			function updateCoursesClicked(link) {
+			// Make an AJAX request to update the CoursesClicked column in the database
+			fetch('/update-courses-clicked', {
+				method: 'POST',
+				headers: {
+				'Content-Type': 'application/json;charset=UTF-8'
+				},
+				body: JSON.stringify({ link: link })
+			});
+			}
+		</script>
+
+		<h2 class = "subHeading">Recommended Courses</h2>
+		<div class="container">
+    	<% if DB[:Courses].count != 0 %>
+				<% DB[:Courses].each do |course| %>
+					<% if course[:Subject] == @current_degree %>
+            <% if course[:Private] == @current_email or course[:Private] == "no" %>
+						  <div class="course">
+							  <h2> <%= course[:Name] %> <br> Rating: <%= course[:averageRating] %></h2>
+							  <h2> <%= course[:Subject] %>
+							  <p> <%= course[:Description] %> <br>
+							  	<a href="<%=course[:Link]%>"> Click here to visit this Course </a>
+							  </p>
+								<form method="post" action="/user-adds-course">
+									<button name="courseID" value=<%=course[:CourseID]%>> Add to My Courses </button>
+								</form>
+								<% if course[:Provider] != nil %>
+									<img src="./images/checkmark.png", alt="Checkmark"><span class=verifiedText> Trusted Course Provider</span>
+								<% end %>
+						  </div>
+            <% end %>
+					<% end %>
+				<% end %>
+			<% end %>
+		</div>
+	<div>
+    	<a href="rateCourse" class="btn-suggest-course">Rate A Course</a>
+	</div>
+	<div>
+    	<a href="suggestCourse" class="btn-suggest-course">Suggest a New Course</a>
+	</div>
+</body>
+  <%= erb :"common/footer" %>
+
+</html>

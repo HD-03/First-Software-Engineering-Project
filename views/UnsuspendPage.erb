@@ -1,0 +1,65 @@
+<!--This is the page for unsuspending a user. can be accessed by the admin from the admin panel and allows the admin  -->
+<!--to unsuspend a user. it has a table which shows the users which have been suspended and whether they have requested to be unsuspeded  -->
+<html>
+<head>
+	<title>Unsuspend</title>
+	<link rel="stylesheet" type="text/css" href="./style/UnsuspendPage.css">
+</head>
+<body>
+    <%= erb :"common/header" %>
+
+    <% if @emailExistError %>
+        <% if @submission_error %>  
+            <p><strong class="error">That email does not exist</strong></p>
+        <% else %>
+            <p><strong class="success">User Unsuspended!</strong></p>        
+        <% end %>
+    <% end %>
+
+
+	<div class="page-container">
+		<div class="form-container">
+			<h1>Unsuspend</h1>
+			<form method="post" action="/process-unsuspend-form">
+				<label for="email">Email:</label>
+				<input type="email" id="email" name="email" required>
+                <% if @userExistError %>
+                <br /><strong class="error"><%= @emailExistError %></strong>
+                <% end %>
+				<input type="submit" value="Unsuspend">
+			</form>
+		</div>
+	</div>
+
+    <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Suspended Users</h2>
+    <% if @users.count != 0 %>
+        <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%;">
+            <thead>
+                <tr style="background-color: #555555; color: white;">
+                    <th style="border: 1px solid #ddd; padding: 10px;">Email</th>
+                    <th style="border: 1px solid #ddd; padding: 10px;">Suspended</th>
+                    <th style="border: 1px solid #ddd; padding: 10px;">Request Unsuspend</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @users.each do |user| %>
+                    <tr style="background-color: grey;">
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Email] %></td>
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Suspended] %></td>
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:requestUnsuspend] %></td>
+                    </tr>
+                <% end %> 
+            </tbody>
+        </table>
+    <% else %>
+        <p style="font-family: Arial, sans-serif;">The database is empty! Nobody is Suspended :)</p>
+    <% end %>
+
+
+
+
+
+    <%= erb :"common/footer" %>
+
+</body>
+</html>

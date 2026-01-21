@@ -1,0 +1,77 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- From https://meyerweb.com/eric/tools/css/reset/ -->
+  <link rel="stylesheet" href="./style/reset.css">
+
+  <link rel="stylesheet" href="./style/james_stylesheet.css">
+  <title>Login</title>
+</head>
+
+<body>
+  
+  <header>
+  </header>
+
+  <main class="login-box">
+    <aside class="large-img-box">
+      <img src="./images/imagePlaceholderLarge.PNG" alt="Placeholder Image">
+    </aside>
+
+    <form class="details-form" method="post" action="/login/process">
+      <img class="medium-logo" src="./images/logoPlaceholderSmall.PNG" alt="Placeholder Logo" height="75px" width="125px">
+
+      <div class="entry-grouping">
+        <div class="entry-box with-image">
+          <img class="thick" src="./images/email.jpg" alt="Placeholder Email">
+          <input type="email" name="email" placeholder="EMAIL" value=<%=@last_email%>>
+        </div>
+      </div>
+
+      <div class="entry-grouping">
+        <div class="entry-box with-image">
+          <img class="thick" src="./images/keyPlaceholderTiny.PNG" alt="Placeholder Key">
+          <input type="password" name="password" placeholder="PASSWORD">
+        </div>
+      </div>
+
+      <ul>
+        <li>
+          <input type="checkbox" id="checkbox_1">
+          <label for="checkbox_1">G</label>
+        </li>
+        <li>
+          <input type="checkbox" id="checkbox_2">
+          <label for="checkbox_2">Y</label>
+        </li>
+        <li>
+          <input type="checkbox" id="checkbox_3">
+          <label for="checkbox_3">A</label>
+        </li>
+        <li>
+          <input type="checkbox" id="checkbox_4">
+          <label for="checkbox_4">F</label>
+        </li>
+      </ul>
+
+      <!-- For some reason you can't use multiple classes this way, so the response has to be in a container. -->
+      <div class=<%=@response_class%>>
+        <p class="response-text"><%=@response_text%></p>
+      </div>
+
+      <div class="submit-container">
+        <p class="hyperlink"><a href="./requestNewPasswordOrEmail">Forgot your Email or Password?</a></p>
+        <button>Login</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+  </footer>
+  
+  
+</body>
+
+</html>

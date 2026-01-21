@@ -1,0 +1,106 @@
+body{
+  margin: 10%;
+  padding: 0;
+  background-color: #3B6064;
+}
+header{
+  height: 20%;
+  background-color: #C9E4CA;
+}
+ul{
+  padding: 0;
+  width: flex;
+}
+.login-box {
+    width: 1000;
+    height: 400px;
+    margin: 10% auto 0;  /* Centers horizontally and increases top margin with page size */
+    display: flex;
+    background-color: white;
+    border: 5px solid;
+}
+.login-box>aside {
+    border-style: solid;
+    border-right-width: 3px;
+}
+
+.thin {
+    height: 25px;
+}
+.thick {
+    margin: 3px;
+}
+#profile-picture{
+    width: 170px; 
+}
+#profile-picture>img{
+    margin: 10;
+}
+#role-title{
+    margin-left: 60%;
+}
+.title {
+    font-size: 30;
+    font-weight: bold;
+    padding: 0 35 0 35;
+    margin:0;
+    border: 3px solid black;
+}
+.amplify {
+    font-size: 40px;
+    font-weight: normal;
+}
+#name-box>* {
+    margin: 0;
+}
+
+#name-box>:first-child {
+    margin-right: 23px;
+}
+.login-box button {
+    width: 150px;
+    height: 60px;
+    margin: 0 10 0 10;
+    background-color: #87bba2;
+    border: 3px solid black;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.login-box button:hover {
+    background-color: #87aaa2;
+    cursor: pointer;
+}
+
+.login-box button:active {
+    border-color: grey;
+}
+.entry-box {
+    margin: 10 10 50 10;
+}
+#details-help{
+    font-size:8px ;
+    color: #87bba2;;
+}
+#email{
+    width: 200px;
+}
+.entry-box>p {
+    margin: 0;
+}
+.save-changes{ 
+    margin-left:10px;
+}
+#button-line{
+    display: flex;
+    margin-left: 70;
+    margin-top: 250px;
+    float: right;
+}
+#input-line{
+    display:flex;
+    margin: 0;
+    padding: 0;
+    float: left
+    border: black 3px;
+}

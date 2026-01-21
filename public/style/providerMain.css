@@ -1,0 +1,49 @@
+/* Element Descriptors */
+
+body {
+    background-color: #3B6064;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    color: white;
+    background-color: #55828b;
+    margin: 50px 0px 15px;
+    padding: 10px;
+    font-size: 30;
+}
+
+table {
+    display: inline-block;
+    margin: 15 auto 50;
+    background-color: white;
+}
+
+th, td {
+    border: 1px ridge #ddd;
+    padding: 5px;
+    max-width: 300px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    vertical-align: middle;
+    text-align: center;
+}
+
+th {
+    font-weight: bold;
+}
+
+input {
+    color: white;
+    background-color: rgb(0, 170, 0);
+    border-width: 0;
+    padding: 5px;
+    border-radius: 7px;
+}
+
+input:hover {
+    cursor: pointer;
+    background-color: rgb(0, 155, 0);
+}

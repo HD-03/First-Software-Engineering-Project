@@ -1,0 +1,118 @@
+body {
+    background-color: rgb(59, 96, 100);
+    font-family: Arial, sans-serif;
+    height: 100%;
+  }
+  
+  h1 {
+    text-align: center;
+    margin-top: 50px;
+    background-color: #55828B;
+    color: #f0f0f0;
+    padding: 20px;
+  }
+  
+
+
+  h1 {
+    text-align: center;
+    margin-top: 50px;
+    background-color: #55828B;
+    color: #f0f0f0;
+    padding: 20px;
+    text-transform: uppercase;
+    font-size: 36px;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-top: 50px;
+    color: #f0f0f0;
+    text-transform: uppercase;
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+
+
+th {
+    text-align: left;
+    background: #bcbcbc;
+}
+
+td {
+    background: #efefef;
+}
+
+th, td {
+    padding: 5px;
+}
+
+.details-form {
+    width: 0;  
+    flex-grow: 1;
+    text-align: center;
+}
+
+.details-form>.hyperlink {
+    float: left;
+    margin: 30px;
+}
+
+#course-header {
+    display: flex;
+    margin: 100px 15px 10px 190px;  
+}
+
+#course-header2 {
+    display: flex;
+    margin: 5%;
+}
+
+#course-header>.small-logo {
+    margin-left: auto;
+}
+
+.title {
+    font-size: 30;
+    font-weight: bold;
+}
+
+.amplify {
+    font-size: 40px;
+    font-weight: normal;
+}
+
+.entry-grouping {
+    margin-bottom: 20px;
+}
+
+
+.underline {
+    text-decoration: underline;
+}
+
+.thin {
+    height: 25px;
+}
+
+.entry-box {
+    display: flex;
+    margin: 10px 30px;
+    border: 2px solid;
+}
+
+.entry-box>input {
+    border-style: none;
+}
+
+.submit-container {
+    display: flex;
+    margin: 0 30px;
+    align-items: center;
+}
+
+.response-text {
+    margin-bottom: 15px;
+}
+

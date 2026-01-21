@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Course Moderator</title>
+        <link rel="stylesheet" type="text/css" href="./style/moderatorPage.css">
+    </head>
+    <style>
+    table {
+    margin-bottom: 200px; /* Change 50px to the height of your footer */
+    }
+
+    footer {
+			background-color: #f5f5f5;
+			padding: 10px;
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			right: 0;
+			text-align: center;
+			font-size: 14px;
+			color: #333;
+			box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+		}
+    </style>
+    <body>
+  <%= erb :"common/header" %>
+
+  
+  <form method="post" action="/process-add-new-course" style="max-width: 600px; margin: 0 auto;"> 
+    <div id="course-header" style="display: flex; align-items: center; justify-content: space-between; padding: 10px;">
+      <p class="title" style="font-size: 24px; font-weight: bold; margin: 0;"><span class="amplify">A</span>dd New Course</p>
+      <img class="small-logo" src="./images/logoPlaceholderSmall.PNG" alt="Placeholder Logo" style="max-height: 60px;">
+    </div>
+    
+    <div style="display: flex; flex-direction: column; padding: 10px;">
+      <div class="thin entry-box" style="margin-bottom: 10px;">
+        <input type="text" name="name" placeholder="COURSE NAME" style="width: 100%; padding: 10px;">
+      </div>
+
+      <div class="thin entry-box" style="margin-bottom: 10px;">
+        <input type="text" name="subject" placeholder="SUBJECT" style="width: 100%; padding: 10px;">
+      </div>
+
+      <div class="thin entry-box" style="margin-bottom: 10px;">
+        <input type="text" name="link" placeholder="LINK" style="width: 100%; padding: 10px;">
+      </div>
+    
+      <div class="thin entry-box" style="margin-bottom: 10px;">
+        <input type="text" name="private" placeholder="PRIVATE? (user's email or no)" style="width: 100%; padding: 10px;">
+      </div>
+
+      <div class="thin entry-box" style="margin-bottom: 10px;">
+        <input type="text" name="description" placeholder="DESCRIPTION" style="width: 100%; padding: 10px;">
+      </div>
+    </div>
+
+    <div style="text-align: center; padding-bottom: 50px;">
+      <p class=<%=@response_class%> style="font-size: 16px;"><%=@response_text%></p>
+      <button style="background-color: #55828B; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">Add Course</button>
+    </div>
+  </form>
+
+  
+  <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">List of Courses</h2>
+    <p style= "text-align: center;" >Please click on the name of the course you wish to update.</p>
+  <% if DB[:Courses].count != 0 %>
+      <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%;">
+          <thead>
+              <tr style="background-color: #555555; color: white;">
+                  <th style="border: 1px solid #ddd; padding: 10px;">Course ID</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Name</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Subject</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Link</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Private</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Trending</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Description</th>
+
+              </tr>
+          </thead>
+          <tbody>
+              <% DB[:Courses].each do |courses| %>
+                  <tr style="background-color: #grey;">
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:CourseID] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><a href="/course-details?id=<%= courses[:CourseID] %>" style="color: green; "><%= courses[:Name] %></a></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:Subject] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:Link] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:Private] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:Trending] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= courses[:Description] %></td>
+                  </tr>
+              <% end %> 
+          </tbody>
+      </table>
+  <% else %>
+      <p style="font-family: Arial, sans-serif;">The database is empty! Table will only show courses when courses are added!</p>
+  <% end %>
+
+  <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Recommended Courses</h2>
+  <% if DB[:RecommendedCourses].count != 0 %>
+      <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%;">
+          <thead>
+              <tr style="background-color: #555555; color: white;">
+                  <th style="border: 1px solid #ddd; padding: 10px;">Course ID</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Name</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Subject</th>
+                  <th style="border: 1px solid #ddd; padding: 10px;">Link</th>
+              </tr>
+          </thead>
+          <tbody>
+              <% DB[:RecommendedCourses].each do |recommended| %>
+                  <tr style="background-color: #grey;">
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= recommended[:CourseID] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= recommended[:Name] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= recommended[:Subject] %></td>
+                      <td style="border: 1px solid #ddd; padding: 10px;"><%= recommended[:Link] %></td>
+                  </tr>
+              <% end %> 
+          </tbody>
+      </table>
+  <% else %>
+      <p style="font-family: Arial, sans-serif;">The database is empty! Table will only show courses when courses are added!</p>
+  <% end %>
+  
+
+  </body>
+    <footer>
+      <%= erb :"common/footer" %>
+    </footer>
+</html>

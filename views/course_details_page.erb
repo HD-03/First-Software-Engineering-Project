@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Course Moderator</title>
+        <link rel="stylesheet" type="text/css" href="./style/moderatorPage.css">
+    </head>
+    <style>
+    table {
+    margin-bottom: 200px; /* Change 50px to the height of your footer */
+    }
+
+    </style>
+    
+    <body>
+  <%= erb :"common/header" %>
+
+  
+  <form method="post" action="/process-update-course-details" style="max-width: 600px; margin: 0 auto;"> 
+  <div id="course-header2" style="display: flex; align-items: center; justify-content: center;">
+    <p class="title" style="font-size: 24px; font-weight: bold; margin: 0;"><span class="amplify">U</span>pdate Course</p>
+  </div>
+  
+  <div style="display: flex; flex-direction: column; padding: 10px;">
+        <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Course ID</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+      <input type="text" name="courseID" placeholder="COURSE ID" value="<%= @courseDetails.CourseID %>" style="width: 100%; padding: 10px;">
+    </div>
+    
+    <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Name</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+      <input type="text" name="name" placeholder="COURSE NAME" value="<%= @courseDetails.Name %>" style="width: 100%; padding: 10px;">
+    </div>
+    
+    <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Subject</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+      <input type="text" name="subject" placeholder="SUBJECT" value="<%= @courseDetails.Subject %>" style="width: 100%; padding: 10px;">
+    </div>
+    
+    <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Link</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+      <input type="text" name="link" placeholder="LINK" value="<%= @courseDetails.Link %>" style="width: 100%; padding: 10px;">
+    </div>
+    
+    <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Private (User Email/No)</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+      <input type="text" name="private" placeholder="PRIVATE? (user's email or no)" value="<%= @courseDetails.Private %>" style="width: 100%; padding: 10px;">
+    </div>
+    
+    <p style="font-family: Arial, sans-serif; margin: 0; font-weight: 600" >Description</p> 
+    <div class="thin entry-box" style="margin-bottom: 10px;">
+    <input type="text" name="description" placeholder="COURSE DESCRIPTION" value="<%= @courseDetails.Description %>" style="width: 100%; padding: 10px;">
+  </div>
+  </div>
+
+  <div style="text-align: center; padding-bottom: 50px;">
+    <p class=<%=@response_class%> style="font-size: 16px;"><%=@response_text%></p>
+    <button style="background-color: #55828B; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;">Update Course</button>
+  </div>
+</form>
+
+  </body>
+    # <footer>
+    #   <%= erb :"common/footer" %>
+    # </footer>
+</html>

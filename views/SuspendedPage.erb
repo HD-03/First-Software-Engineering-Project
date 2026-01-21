@@ -1,0 +1,42 @@
+<!--This is the suspended page where there is a form which the admin can use to enter the email of a user to susped them from using the webiste  -->
+
+<html>
+<head>
+	<title>Suspended</title>
+	<link rel="stylesheet" type="text/css" href="./style/SuspendedPage.css">
+</head>
+<body>
+    <%= erb :"common/header" %>
+
+    <% if @emailExistError %>
+        <% if @submission_error %>  
+            <p><strong class="error">That email does not exist</strong></p>
+        <% else %>
+            <p><strong class="success">User Suspended!</strong></p>        
+        <% end %>
+    <% end %>
+
+
+	<div class="page-container">
+		<div class="form-container">
+			<h1>Suspend</h1>
+			<form method="post" action="/process-suspend-form">
+				<label for="email">Email:</label>
+				<input type="email" id="email" name="email" required>
+                <% if @userExistError %>
+                <br /><strong class="error"><%= @emailExistError %></strong>
+                <% end %>
+				<input type="submit" value="Suspend">
+			</form>
+		</div>
+	</div>
+
+
+
+
+
+
+    <%= erb :"common/footer" %>
+
+</body>
+</html>

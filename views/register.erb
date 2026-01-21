@@ -1,0 +1,82 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- From https://meyerweb.com/eric/tools/css/reset/ -->
+  <link rel="stylesheet" href="./style/reset.css">
+
+  <link rel="stylesheet" href="./style/james_stylesheet.css">
+  <title>Register</title>
+</head>
+
+<body>
+  
+  <header>
+  </header>
+
+  <main class="login-box">
+    <aside id="register-steps">
+      <p class="inverse-italics"><span class=<%=@step_1_class%>>1</span>Email and Password</p>
+      <p class="inverse-italics"><span class=<%=@step_2_class%>>2</span>Personal Details</p>
+    </aside>
+
+    <form class="details-form" method="post" action="/register/process"> 
+      <div id="register-header">
+        <p class="title"><span class="amplify">R</span>egister</p>
+        <img class="small-logo" src="./images/logoPlaceholderSmall.PNG" alt="Placeholder Logo" height="50px" width="100px">
+      </div>
+
+      <!-- Required Details -->
+      
+      <div class="entry-grouping">
+        <div class="entry-box with-image">
+          <img class="thin" src="./images/email.jpg" alt="Placeholder Silhouette">
+          <input type="email" name="email" placeholder="EMAIL" value=<%=@last_email%>>
+        </div>
+
+        <div class="entry-box with-image">
+          <img class="thin" src="./images/keyPlaceholderTiny.PNG" alt="Placeholder Key">
+          <input type="password" name="password" placeholder="PASSWORD">
+        </div>
+      </div>
+
+      <!-- Optional Details -->
+
+      <p class="underline">Optional</p>
+
+      <div class="entry-grouping">
+        <div class="entry-box with-image">
+          <img class="thin" src="./images/silhouettePlaceholderTiny.PNG" alt="Placeholder Display Name">
+          <input type="text" name="username" placeholder="USERNAME" value=<%=@last_username%>>
+        </div>
+      
+        <div id="name-box">
+          <div class="thin entry-box">
+            <input type="text" name="forename" placeholder="FIRST NAME" value=<%=@last_forename%>>
+          </div>
+
+          <div class="thin entry-box">
+            <input type="text" name="surname" placeholder="LAST NAME" value=<%=@last_surname%>>
+          </div>
+        </div>
+
+        <div class="entry-box with-image">
+          <img class="thin" src="./images/phonePlaceholderTiny.png" alt="Placeholder Phone">
+          <input type="text" name="phone_number" placeholder="PHONE NUMBER" value=<%=@last_phone_number%>>
+        </div>
+      </div>
+
+      <div class="submit-container">
+      <p class=<%=@response_class%>><%=@response_text%></p>
+        <button>Register</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+  </footer>
+
+</body>
+
+</html>

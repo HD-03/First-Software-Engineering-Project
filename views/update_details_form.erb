@@ -1,0 +1,79 @@
+<!--This is the page used by the admin to update the passwords. it has a table  which is used to show users who requested passwords and what those passwords are  -->
+<html>
+  <head>
+    <title>Form Submission Example</title>
+    <link rel="stylesheet" href="./style/update_details.css">    
+  </head>
+
+  <body>
+    <%= erb :"common/header" %>
+
+    <h1 class = "title"> Update Password </h1>
+    <% if @form_was_submitted %>
+      <% if @submission_error %>  
+        <% if @userExistError %>
+          <p><strong class="error">Please correct the errors below</strong></p>
+        <% else %>
+          <p><strong class="success">Password Updated!</strong></p>        
+        <% end %>
+      <% end %>
+    <% end %>
+    <div id="form-box">
+        <form method="post" action="/process-change-password-form">
+            <p> Student Email</p>
+            <p>
+                <input type="text" name="email" value="<%= @username %>" />
+                <% if @username_error %>
+                <br /><strong class="error"><%= @username_error %></strong>
+                <% end %>
+
+                <% if @userExistError %>
+                <br /><strong class="error"><%= @userExistError %></strong>
+
+                <% end %>
+            </p>
+            <p> New Password</p>
+
+            <p>
+                <input type="text" name="new_Password" value="<%= @new_Password %>" />
+                <% if @new_Password_error %>
+                <br /><strong class="error"><%= @new_Password_error %></strong>
+                <% end %>
+            </p>
+            <p><input type="submit" value="Submit"></p>
+        </form>
+    </div>
+
+    <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin: 50px 0px 50px 170px;">Users who requested new passwords</h2>
+    <% if @requested.count != 0 %>
+    <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+        <thead style="background-color: #555555; color: white;">
+        <tr>
+            <th style="border: 1px solid #ddd; padding: 10px;">Username</th>
+            <th style="border: 1px solid #ddd; padding: 10px;">Email</th>
+            <th style="border: 1px solid #ddd; padding: 10px;">Requested Password</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @requested.each do |requested| %>
+            <tr style="background-color: #f2f2f2;">
+            <td style="border: 1px solid #ddd; padding: 10px;"><%= requested[:Username] %></td>
+            <td style="border: 1px solid #ddd; padding: 10px;"><%= requested[:Email] %></td>
+            <td style="border: 1px solid #ddd; padding: 10px;"><%= requested[:requestedPassword] %></td>
+            </tr>
+        <% end %>
+        </tbody>
+    </table>
+    <% else %>
+    <p style="font-family: Arial, sans-serif; margin: 0px 0px 50px 100px">The database is empty! Table will only show users when requests are made!</p>
+    <% end %>
+
+
+
+
+
+  </body>
+  <%= erb :"common/footer" %>
+
+
+</html>

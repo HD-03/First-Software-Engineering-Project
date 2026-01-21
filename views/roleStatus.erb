@@ -1,0 +1,38 @@
+<html>
+  <head>
+    <title>Change User Email</title>
+    <link rel="stylesheet" href="./style/update_details.css">    
+  </head>
+  <body>
+    <div id="form-box">
+        <p>Role:</p>
+        <p><%= @role %></p>
+        <p>Permissions:</p>
+        <% if @role == "Admin" %>
+          <p>Admin permissions</p>
+          <p>Change Passwords</p>
+          <p>Change Emails</p>
+          <p>Suspend Users</p>
+          <p>Unsuspend Users</p>
+        <% elsif @role == "Moderator" %>
+          <p>Moderator permissions</p>
+          <p>View Courses</p>
+          <p>Update Courses</p>
+          <p>Add Courses</p>
+        <% elsif @role == "Learner" %>
+          <p>Learner permissions</p>
+          <p>View Recommended Courses</p>
+          <p>Add Favourite Courses</p>
+          <p>Recommend Courses</p>
+        <% elsif @role == "Manager" %>
+          <p>Manager permissions</p>
+          <p>View Reports</p>
+          <p>Sort Courses By Trending</p>
+        <% else %>
+          <p>Unknown role</p>
+        <% end %>
+    </div>
+  </body>
+  <footer>    <%= erb :"common/footer" %> </footer>
+
+</html>

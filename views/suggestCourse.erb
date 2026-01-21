@@ -1,0 +1,39 @@
+
+<html>
+    <head>
+        <title>Suggest a Course</title>
+        <link rel="stylesheet" type="text/css" href="./style/moderatorPage.css">
+    </head>
+    <body>
+        
+      <form class="details-form" method="post" action="/process-suggest-new-course"> 
+        <div id="course-header">
+        <p class="title" style=" margin-left: -150px;"><span class="amplify">S</span>uggest New Course</p>
+          <img class="small-logo" src="./images/logoPlaceholderSmall.PNG" alt="Placeholder Logo" style="max-height: 100px;max-width: 100px;margin: 45px 0px 10px 50px;">
+        </div>
+      
+        <div class="entry-grouping">
+          <div class="thin entry-box">
+            <input type="text" name="name" placeholder="COURSE NAME">
+          </div>
+
+          <div class="thin entry-box">
+            <input type="text" name="subject" placeholder="SUBJECT">
+          </div>
+
+          <div class="thin entry-box">
+            <input type="text" name="link" placeholder="LINK">
+          </div>
+      
+        </div>
+
+        <div class="submit-container">
+        <p class=<%=@response_class%>><%=@response_text%></p>
+          <button>Suggest Course</button>
+        </div>
+      </form>
+
+    <%= erb :"common/footer" %>
+
+  </body>
+</html>

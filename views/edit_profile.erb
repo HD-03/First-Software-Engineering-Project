@@ -1,0 +1,83 @@
+
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style/finbar_stylesheet.css">
+  <title>Edit Profile</title>
+</head>
+
+<body>
+
+  <%= erb :"common/header" %>
+  
+  <main class = "login-box">
+    <aside id = "profile-picture">
+      <img src="./images/profilePicturePlaceholder.png" alt="Placeholder Image" height="150px" width="150px">
+    </aside>
+
+    <div>
+      <div class = "main-header">
+        <p class="title"><span class="amplify">U</span>pdate <span class="amplify">D</span>etails...</p>
+      </div>
+      <a href="roleStatus">Check Role</a>
+    	<a href="requestRole">Request to Change Role</a>
+      <form method="post" action="/edit-profile-process">
+        <div id = "button-line">
+          <div class = save-changes>
+                <button type="reset" >Discard Changes</button>
+          </div>
+
+          <div class = save-changes>
+                <button type="submit" >Save</button>
+          </div>
+        </div>        
+        <div id="input-line">
+          <div class="thin entry-box">
+            <p>Username</p>
+            <input type="text" name="username" placeholder="<%=@placeholder_username%>">
+          </div>
+
+          <div class="thin entry-box">
+            <p>Email</p>
+            <input id = "email" name="email" type="text" placeholder="<%=@placeholder_email%>">
+          </div>
+
+          <div class="thin entry-box">
+            <p>Password</p>
+            <input id = "password" name="password" type="text">
+          </div>
+        </div> 
+
+        <br> 
+
+        <div id="input-line">  
+          <div class="thin entry-box">
+            <p>Phone Number</p>
+            <input type="text" name="phonenumber" placeholder="<%=@placeholder_phonenumber%>">
+          </div>
+
+          <div class="thin entry-box">
+            <p>Course</p>
+            <input type="text" name="degree" placeholder="<%=@placeholder_degree%>">
+          </div>
+        </div>
+
+        <br>
+
+        <div id="input-line">  
+          <div class="thin entry-box">
+            <p>Year</p>
+            <input type="text" name="year" placeholder="<%=@placeholder_year%>">
+          </div>
+        </div>
+      </form>
+
+  </main>
+
+  <%= erb :"common/footer" %>
+
+</body>
+
+</html>

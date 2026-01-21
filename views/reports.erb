@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Reports</title>
+         <link rel="stylesheet" type="text/css" href="./style/report.css">
+         <link rel="stylesheet" type="text/css" href="./style/managerPage.css">
+    </head>
+    <body>
+        <%= erb :"common/header" %>
+            <h1>Reports</h1>
+    <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Courses By clicks</h2>
+    <% if @courses.count != 0 %>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th><a href="/reports?sort=id_asc">Course ID</a></th>
+              <th>Course Name</th>
+              <th>Course Link</th>
+              <th>Course Subject</th>
+              <th><a href="/reports?sort=clicks_desc">Course Clicks</a></th>
+              <th>Providers</th>
+              <th>Users</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if @courses.count > 0 %>
+              <% if params[:sort] == 'clicks_desc' %>
+                <% @courses.order(Sequel.desc(:CourseClicked)).each do |course| %>
+                  <tr>
+                    <td><%= course[:CourseID] %></td>
+                    <td><%= course[:Name] %></td>
+                    <td><%= course[:Link] %></td>
+                    <td><%= course[:Subject] %></td>
+                    <td><%= course[:CourseClicked] %></td>
+                    <td><%= course[:Provider] %></td>
+                    <% if DB[:Enrollment].count != 0 %>
+				              <% DB[:Enrollment].each do |enrollment| %>
+					              <% if enrollment[:CourseID] == course[:CourseID] %>
+						              <% DB[:Users].each do |user| %>
+							              <% if user[:UserID] == enrollment[:UserID] %>
+                              <td><%= user[:Email] %></td>
+                            <% end %>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                    <% end %>
+                  </tr>
+                <% end %>
+              <% else %>
+                <% @courses.order(Sequel.asc(:CourseID)).each do |course| %>
+                  <tr>
+                    <td><%= course[:CourseID] %></td>
+                    <td><%= course[:Name] %></td>
+                    <td><%= course[:Link] %></td>
+                    <td><%= course[:Subject] %></td>
+                    <td><%= course[:CourseClicked] %></td>
+                    <td><%= course[:Provider] %></td>
+                    <td>
+                    <% if DB[:Enrollment].count != 0 %>
+				              <% DB[:Enrollment].each do |enrollment| %>
+					              <% if enrollment[:CourseID] == course[:CourseID] %>
+						              <% DB[:Users].each do |user| %>
+							              <% if user[:UserID] == enrollment[:UserID] %>
+                              <%= user[:Email] %>
+                            <% end %>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                    <% end %> 
+                    </td>                 
+                  </tr>
+                <% end %>
+              <% end %>
+            <% else %>
+              <tr>
+                <td colspan="5">The database is empty! No Courses exist</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+    <% else %>
+        <p style="font-family: Arial, sans-serif;">The database is empty! No Courses exist</p>
+    <% end %>
+
+   <h2 style="font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Course Ratings</h2>
+    <% if @coursesRating.count != 0 %>
+        <table style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%;">
+            <thead>
+                <tr style="background-color: #555555; color: white;">
+                    <th style="border: 1px solid #ddd; padding: 10px;">Course Name</th>
+                    <th style="border: 1px solid #ddd; padding: 10px;">Number Of Ratings</th>
+                    <th style="border: 1px solid #ddd; padding: 10px;">Average Rating</th>
+                    <th style="border: 1px solid #ddd; padding: 10px;">Providers</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @coursesRating = @coursesRating.sort_by { |course| -course[:averageRating] } %>
+                <% @coursesRating.each do |course| %>
+                    <tr style="background-color: grey;">
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= course[:Name] %></td>
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= course[:numberOfRatings] %></td>
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= course[:averageRating] %></td>
+                        <td style="border: 1px solid #ddd; padding: 10px;"><%= course[:Provider] %></td>
+                    </tr>
+                <% end %> 
+            </tbody>
+        </table>
+    <% else %>
+        <p style="font-family: Arial, sans-serif;">The database is empty!</p>
+    <% end %>
+    <h1>User Reports</h1>  
+        <% suspended_only = params[:filter] == 'suspended'
+          if suspended_only
+            users = DB[:Users].where(:Suspended => 'true').all
+          else
+            users = DB[:Users].all
+          end %>
+        <div style="margin-bottom: 20px; text-align:center;">
+          <% if suspended_only %>
+            <a href="?" style="display: inline-block; background-color: #f44336; color: white; padding: 10px 20px; text-align: center; text-decoration: none; border-radius: 5px;">Cancel Filter</a>
+          <% else %>
+            <a href="?filter=suspended" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 20px; text-align: center; text-decoration: none; border-radius: 5px;">Filter by Suspended Users</a>
+          <% end %>
+        </div>
+        <table class="report-table" style="font-family: Arial, sans-serif; border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+          <thead style="background-color: #555555; color: white;">
+            <tr>
+              <th>
+                <a href="?sort=username">Username</a>
+              </th>
+              <th>Email</th>
+              <th>
+                <a href="?sort=year">Year</a>
+              </th>
+              <th>Degree</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if params[:sort] == 'username' %>
+              <% users.sort_by { |user| user[:Username] }.each do |user| %>
+                <tr style="<%= user[:Suspended] ? 'background-color: #ffcccc;' : 'background-color: #f2f2f2;' %>">
+                  <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Username] %></td>
+                  <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Email] %></td>
+                  <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Year] %></td>
+                  <td style="border: 1px solid #ddd; padding: 10px;"><%= user[:Degree] %></td>
+                </tr>
+              <% end %>
+            <% elsif params[:sort] == 'year' %>
+              <% users.sort_by { |user| user[:Year] }.each do |user| %>
+                <tr style="<%= user[:Suspended] ? 'background-color: #ffcccc;' : '' %>">
+                  <td><%= user[:Username] %></td>
+                  <td><%= user[:Email] %></td>
+                  <td><%= user[:Year] %></td>
+                  <td><%= user[:Degree] %></td>
+                </tr>
+              <% end %>
+            <% else %>
+              <% users.each do |user| %>
+                <tr style="<%= user[:Suspended] ? 'background-color: #ffcccc;' : 'background-color: #f2f2f2;' %>">
+                  <td><%= user[:Username] %></td>
+                  <td><%= user[:Email] %></td>
+                  <td><%= user[:Year] %></td>
+                  <td><%= user[:Degree] %></td>
+                </tr>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+        <%= erb :"common/footer" %>
+    </body>
+</html>

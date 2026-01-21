@@ -1,0 +1,42 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- From https://meyerweb.com/eric/tools/css/reset/ -->
+  <link rel="stylesheet" href="./style/reset.css">
+
+  <link rel="stylesheet" href="./style/providerEdit.css">
+  <title>Provider Dashboard</title>
+</head>
+
+<%=erb :"common/header"%>
+
+<body>
+  <form method="post", action="/update-provider-course">
+    <input type="hidden" name="CourseID" value="<%=@courseID%>">
+    <table>
+      <tr>
+        <td>Name</td>
+        <td><textarea name="CourseName"><%=@courseName%></textarea></td>
+      </tr>
+        <td>Subject</td>
+        <td><textarea name="CourseSubject"><%=@courseSubject%></textarea></td>
+      <tr>
+        <td>Description</td>
+        <td><textarea name="CourseDescription" id="description"><%=@courseDescription%></textarea></td>
+      </tr>
+      <tr>
+        <td>Link</td>
+        <td><textarea name="CourseLink"><%=@courseLink%></textarea></td>
+      </tr>
+      <tr>
+        <td>Private</td>
+        <td><%=@coursePrivate%></td>
+      </tr>
+    </table>
+    <input type="submit" value="Update Course">
+  </form>
+</body>
+
+<%=erb :"common/footer"%>
